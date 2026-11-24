@@ -22,9 +22,40 @@ public class MergeSortVersionTwo {
     }
     
 
-    public static int[] mergev2(int[]arr, int start, int mid,int end) {
+    public static void mergev2(int[]arr, int start, int mid,int end) {
 
         int[] temp = new int[end-start+1];
+        int i = start;
+        int j = mid+1;
+        int k = 0;
+
+        while (i <= mid && j <= end) {
+            if (arr[i]<arr[j]) {
+                temp[k]=arr[i];
+                i++;
+            } else {
+                temp[k]=arr[j];
+                j++;
+            }
+            k++;
+        }
+        while (i<=mid) {
+            temp[k]=arr[i];
+            i++; k++;
+            
+        }
+        while (j<=end) {
+            temp[k]=arr[j];
+            k++; j++;
+            
+        }
+
+        for (int k2 = 0; k2 < temp.length; k2++) {
+            arr[start+k2]=temp[k2];
+            
+        }
+
+
         
     }
 
